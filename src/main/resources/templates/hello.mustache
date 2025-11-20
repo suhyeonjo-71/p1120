@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+	<h1>hello</h1>
+	<button type="button" id="btn">rest Name List</button>
+	<div id="result"></div>
+	
+	<script>
+		$("#btn").click(function() {
+			$("#result").empty();
+			
+			$.ajax({
+				type: "get"
+				, url: "/rest/nameList"
+				, success: function(jsonData) {
+					jsonData.forEach(function (e) { // e: 정용이, 원석이, 주훈이
+						$("#result").append(e);
+					});
+				}
+			});
+		});
+	
+		
+	</script>
+</body>
+</html>
